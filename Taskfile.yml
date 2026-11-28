@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 操作一覧
+    cmds:
+      - task --list
+
+  setup:
+    desc: 必要なツールと依存関係を準備
+    cmds:
+      - "mix local.hex --if-missing --force"
+      - "mix deps.get --check-locked"
+
+  run:
+    desc: LiveView の投票カウンターを起動
+    cmds:
+      - "mix phx.server"
+
+  test:
+    desc: サンプルの動作をテスト
+    cmds:
+      - "mix test --warnings-as-errors"
